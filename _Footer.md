@@ -1,1 +1,1 @@
-Copyright 2014+ [Black Pear Software](www.blackpear.com)
+Copyright 2014+ [Black Pear Software Ltd](www.blackpear.com)
