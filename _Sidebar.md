@@ -1,0 +1,1 @@
+* [Home](https://github.com/BlackPearSw/core-interop-patterns/wiki/home)
