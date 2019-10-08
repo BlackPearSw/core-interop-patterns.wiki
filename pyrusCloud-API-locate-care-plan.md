@@ -30,7 +30,10 @@ curl -X GET \
 
 This returns a <a href="http://www.hl7.org/fhir/DSTU2/bundle.html">Bundle</a> of matching <a href="http://www.hl7.org/fhir/DSTU2/patient.html>Patient</a> resources. An example of a returned Patient resource is shown below.
 
+```html
 <script src="https://gist.github.com/bp-devops/fb2f25f2b66f6415d0b19db479322205.js"></script>
+```
+
 
 If you wish to see care plans for a patient then refer to the pyrusCloud API retrieve care plan guide here <a href="https://github.com/BlackPearSw/core-interop-patterns/wiki/pyrusCloud-API-retrieve-care-plan">Retrieve Care Plan</a>
 
