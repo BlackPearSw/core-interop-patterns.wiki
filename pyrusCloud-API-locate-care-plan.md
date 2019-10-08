@@ -27,7 +27,9 @@ curl -X GET \
 -H 'Authorization: Basic ADD_BASIC_CREDENTIALS IN BASE64'
 ```
 
-This returns a [Bundle](http://www.hl7.org/fhir/DSTU2/bundle.html) of matching [Patient](http://www.hl7.org/fhir/DSTU2/patient.html) resources. An example of a returned Patient resource is shown below.
+This returns a [Bundle](http://www.hl7.org/fhir/DSTU2/bundle.html) of matching [Patient](http://www.hl7.org/fhir/DSTU2/patient.html) resources. Each represents an individual who has (or has had) a Care Plan held within the repository.
+
+An example of a returned Patient resource is shown below.
 
 ```json
 {
@@ -149,7 +151,7 @@ This returns a [Bundle](http://www.hl7.org/fhir/DSTU2/bundle.html) of matching [
 ```
 
 
-If you wish to see care plans for a patient then refer to the pyrusCloud API retrieve care plan guide here <a href="https://github.com/BlackPearSw/core-interop-patterns/wiki/pyrusCloud-API-retrieve-care-plan">Retrieve Care Plan</a>
+If you wish to see care plans for a patient then refer to the pyrusCloud API retrieve care plan guide here [Retrieve Care Plan](https://github.com/BlackPearSw/core-interop-patterns/wiki/pyrusCloud-API-retrieve-care-plan)
 
 
 
