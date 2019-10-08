@@ -67,7 +67,15 @@ The care plan contains several DocumentReference resources, which point to a Bin
 
 The outpout from this is displayed below:
 
-<script src="https://gist.github.com/bp-devops/c13b864aa9d4c32de113ccfdae250aa6.js"></script>
+```json
+[
+  "https://endor.blackpear.com/pyruscloud/v1/esp/fhir/Binary/5d764b1e1d950e07f4d45603",
+  "https://endor.blackpear.com/pyruscloud/v1/esp/fhir/Binary/5d77985d1d950e07f4d45609",
+  "https://endor.blackpear.com/pyruscloud/v1/esp/fhir/Binary/5d84d0381d950e07f4d45669",
+  "https://endor.blackpear.com/pyruscloud/v1/esp/fhir/Binary/5d88d10973854207d812481d",
+  "https://endor.blackpear.com/pyruscloud/v1/esp/fhir/Binary/5d89f57573854207d8124834"
+]
+```
 
 It is possible to use these references to locate the exact binary resource.
 
@@ -86,6 +94,16 @@ curl -X GET \
 
 This returns a Binary resource with b64 encoded content of type contentType
 
-<script src="https://gist.github.com/bp-devops/e5134807fcd81cd36bc5ba7fa35b5945.js"></script>
+```json
+{
+  "resourceType": "Binary",
+  "text": {
+    "status": "generated",
+    "div": "<div xmlns=\\\"http://www.w3.org/1999/xhtml\\\"><h2>Electronic Palliative Care Co-ordination System Record</h2><h3><i>Subject: </i>Mrs Theresa Test Trafford<br /><i>Born: </i>12-December-1928<br /><i>NHS: </i>390 535 5604</h3></div>"
+  },
+  "contentType": "application/pdf",
+  "content": “Base64 encoded content”
+}
+```
 
 The Content is the PDF that is base64 encoded. Once decoded, this will be the PDF version of the care plan. A Base64 to PDF decoder (Base64 Guru) was used to convert the binary content back into a PDF document.
