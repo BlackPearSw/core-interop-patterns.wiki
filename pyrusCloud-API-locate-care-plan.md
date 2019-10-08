@@ -11,7 +11,6 @@ A Warden service user account with the following permissions:
 
 - search:Patient
 - Search:Document
-- Read:Binary
 
 Warden accounts are created by Black Pear upon request.
 
