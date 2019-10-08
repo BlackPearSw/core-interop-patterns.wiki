@@ -5,6 +5,16 @@
 Knowing that pyrusCloud has a care plan for a patient, may not be enough for some use cases. The pyrusCloud API is able to use the information returned by a patient care plan search to retrieve a care plan either as structured data or 
 being able to extract the encoded PDF copy.
 
+### Prerequisites
+
+A Warden service user account with the following permissions:
+
+- search:Patient
+- Search:Document
+- Read:Binary
+
+Warden accounts are created by Black Pear upon request.
+
 **FHIRPath**
 
 The opensource tool FHIRPath is used to extract further data from the returned results. This tool can be used via a web interface or as a command line interface. The tool is available here <a href="https://github.com/HL7/fhirpath.js">FHIRPath</a>
