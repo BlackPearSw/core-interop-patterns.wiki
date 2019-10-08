@@ -1,6 +1,6 @@
 # pyrusCloud API - Retrieve a Core Care Plan
 
-##Overview
+## Overview
 
 Knowing that pyrusCloud has a care plan for a patient, may not be enough for some use cases. The pyrusCloud API is able to use the information returned by a patient care plan search to retrieve a care plan either as structured data or 
 being able to extract the encoded PDF copy.
