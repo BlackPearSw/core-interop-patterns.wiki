@@ -17,10 +17,10 @@ Warden accounts are created by Black Pear upon request.
 
 **FHIRPath**
 
-The opensource tool FHIRPath is used to extract further data from the returned results. This tool can be used via a web interface or as a command line interface. The tool is available here <a href="https://github.com/HL7/fhirpath.js">FHIRPath</a>
+FHIRPath can be used to extract further data from the returned results. An opensource tool can be used via a web interface or as a command line interface. The tool is available here [FHIRPath](https://github.com/HL7/fhirpath.js)
 
 
-Following on from the curl search, if you get an exact patient match, the ocal Patient identifier must be obtained by using FHIRPath:
+Following on from the curl search, if you get an exact patient match, the ;ocal Patient identifier must be obtained by using FHIRPath:
 
 `fhirpath entry.first().id`
 
@@ -37,7 +37,7 @@ This will return the local id for the patient record:
 ]
 ```
 
-This identiifer can be used to search for related documents stored in pyrusCloud.
+This identifier can be used to search for related documents stored in pyrusCloud.
 
 **Search for documents related to patient**
 
