@@ -3,7 +3,7 @@
 # Interoperability patterns
 * [Subscription](https://github.com/Somerset-SIDeR-Programme/SIDeR-interop-patterns/wiki/subscription)
 * [Locate a Core Care Plan](https://github.com/BlackPearSw/core-interop-patterns/wiki/locate-careplan)
-* [Retrieve a Core Care Plan](https://github.com/BlackPearSw/core-interop-patterns/wiki/retrieve-careplan)
+* [Retrieve a Core Care Plan](https://github.com/BlackPearSw/core-interop-patterns/wiki/pyrusCloud-API-retrieve-careplan)
 * [Contextual launch](https://github.com/Somerset-SIDeR-Programme/SIDeR-interop-patterns/wiki/contextual-launch)
 
 # Security patterns
