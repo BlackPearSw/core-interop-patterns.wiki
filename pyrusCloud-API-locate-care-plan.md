@@ -27,7 +27,7 @@ curl -X GET \
 -H 'Authorization: Basic ADD_BASIC_CREDENTIALS IN BASE64'
 ```
 
-This returns a <a href="http://www.hl7.org/fhir/DSTU2/bundle.html">Bundle</a> of matching <a href="http://www.hl7.org/fhir/DSTU2/patient.html>Patient</a> resources. An example of a returned Patient resource is shown below.
+This returns a [Bundle](http://www.hl7.org/fhir/DSTU2/bundle.html) of matching [Patient](http://www.hl7.org/fhir/DSTU2/patient.html) resources. An example of a returned Patient resource is shown below.
 
 ```json
 {
