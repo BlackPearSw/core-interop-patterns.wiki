@@ -36,6 +36,7 @@ Implementations will:
 * reject requests where location and practitioner parameters are missing or unrecognised
 * support patient parameter where system=https://fhir.nhs.uk/Id/nhs-number
 * support location parameter where system=https://fhir.nhs.uk/Id/ods-organization-code
+* reject requests outside the bounds of the exp and nbf parameters where these are provided. Processing follows the rules for [JWT exp/nbf claims](https://tools.ietf.org/html/rfc7519#section-4.1)
 * reject requests where access_token is from an invalid issuer, has expired or fails signature validation.
 
 Implementations may support:
