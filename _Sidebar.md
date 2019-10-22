@@ -8,6 +8,6 @@
 
 # Security patterns
 * [API key](https://github.com/Somerset-SIDeR-Programme/SIDeR-interop-patterns/wiki/api-key)
-* [Black Pear auth](https://github.com/BlackPearSw/core-interop-patterns/wiki/Black-Pear-auth)
+* [Black Pear auth](https://github.com/BlackPearSw/core-interop-patterns/wiki/Black-Pear-Auth)
 
 # Use cases
