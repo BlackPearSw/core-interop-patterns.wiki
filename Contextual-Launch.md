@@ -18,15 +18,17 @@ Prior to this call, the user would obtain an appropriate open id access token to
 # App
 App is the web application launched in context.
 
-## Search parameters
+## Supported search parameters
 
 | **Name**  | **Type**   | **Description**   |
 |---|---|---|
-| patient      | token   | identifier for the patient  |
-| birthdate    | date    | birthdate of the patient. Must be a date.  |
-| location     | token   | identifier of the organisation or site of the practitioner launching the app  |
-| practitioner | token   | identifier of the practitioner launching the app  |
-| access_token | jwt     | a JWT corresponding to an access_token from a supported identity provider  |
+| patient      | [token](https://www.hl7.org/fhir/search.html#token)   | [identifier](https://www.hl7.org/fhir/datatypes.html#Identifier) for the patient  |
+| birthdate    | [date](https://www.hl7.org/fhir/search.html#date)     | birthdate of the patient. Must be a date.  |
+| location     | [token](https://www.hl7.org/fhir/search.html#token)    | [identifier](https://www.hl7.org/fhir/datatypes.html#Identifier) of the organisation or site of the practitioner launching the app  |
+| practitioner | [token](https://www.hl7.org/fhir/search.html#token)    | [identifier](https://www.hl7.org/fhir/datatypes.html#Identifier) of the practitioner launching the app  |
+| exp          | [date](https://www.hl7.org/fhir/search.html#date)         | identifies the expiration time on or after which the url MUST NOT be launched. Comparator prefixes (eq, ne, etc) must not be used. Must be a dateTime. |
+| nbf          | [date](https://www.hl7.org/fhir/search.html#date)         | identifies the time before which the url MUST NOT be launched. Comparator prefixes (eq, ne, etc) must not be used. Must be a dateTime |
+| access_token | [string](https://www.hl7.org/fhir/search.html#string)     | [JWT](https://tools.ietf.org/html/rfc7519) corresponding to an access_token from a supported identity provider)  |
 
 Implementations will:
 
