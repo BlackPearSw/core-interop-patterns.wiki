@@ -7,7 +7,6 @@
 * [Contextual launch](https://github.com/BlackPearSw/core-interop-patterns/wiki/Contextual-Launch)
 
 # Security patterns
-* [API key](https://github.com/Somerset-SIDeR-Programme/SIDeR-interop-patterns/wiki/api-key)
 * [Black Pear Auth](https://github.com/BlackPearSw/core-interop-patterns/wiki/Black-Pear-Auth)
 
 # Use cases
