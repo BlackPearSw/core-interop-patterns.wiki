@@ -1,7 +1,5 @@
-# Maturity
-Draft Standard for Trial Use
+# Overview
 
-# Motivation
 An application can be configured to launch another system within the context of a specific patient so that relevant information is displayed to the user without searching. Authn/authz credentials can be passed so that users are not forced to manage an additional identity.
 
 For example, a browser launched to the url:
