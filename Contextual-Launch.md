@@ -13,7 +13,10 @@ https://pyrusapps.blackpear.com/esp/#!/launch?patient=https://fhir.nhs.uk/Id/nhs
 
 would open on a screen displaying information for the patient with NHS number 4123456789, born on 25th Dec 2001 appropriate for the user making the request.
 
-Prior to this call, the user would obtain an appropriate open id access token to use in the above request.  The <user> & <user org> parameter values would be known and constant for a user.  They could also be extracted from the open id token.
+Prior to this call, the user would obtain an appropriate open id access token to use in the above request.  The `<user>` & `<user org>` parameter values would be known and constant for a user.  They could also be extracted from the access token.
+
+# Access Token
+[See here](https://github.com/BlackPearSw/core-interop-patterns/wiki/Black-Pear-Auth) for details of suitable access tokens.
 
 # Black Pear Application
 This refers to the Black Pear web application launched in context.
@@ -28,7 +31,7 @@ This refers to the Black Pear web application launched in context.
 | practitioner | [token](https://www.hl7.org/fhir/search.html#token)    | [identifier](https://www.hl7.org/fhir/datatypes.html#Identifier) of the practitioner launching the app  |
 | exp          | [date](https://www.hl7.org/fhir/search.html#date)         | identifies the expiration time on or after which the url MUST NOT be launched. Comparator prefixes (eq, ne, etc) must not be used. Must be a dateTime. |
 | nbf          | [date](https://www.hl7.org/fhir/search.html#date)         | identifies the time before which the url MUST NOT be launched. Comparator prefixes (eq, ne, etc) must not be used. Must be a dateTime |
-| access_token | [string](https://www.hl7.org/fhir/search.html#string)     | [JWT](https://tools.ietf.org/html/rfc7519) corresponding to an access_token from a supported identity provider)  |
+| access_token | [string](https://www.hl7.org/fhir/search.html#string)     | [JWT](https://tools.ietf.org/html/rfc7519) corresponding to an access_token from a supported identity provider  |
 
 Implementations will:
 
