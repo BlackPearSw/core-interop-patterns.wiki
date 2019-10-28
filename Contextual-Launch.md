@@ -15,7 +15,7 @@ would open on a screen displaying information for the patient with NHS number 41
 
 Prior to this call, the user would obtain an appropriate open id access token to use in the above request.  The `<user>` & `<user org>` parameter values would be known and constant for a user.  They could also be extracted from the access token.
 
-# Access Token
+# Access Tokens
 [See here](https://github.com/BlackPearSw/core-interop-patterns/wiki/Black-Pear-Auth) for details of suitable access tokens.
 
 # Black Pear Application
