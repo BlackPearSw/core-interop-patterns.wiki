@@ -4,10 +4,19 @@ Users do not wish to manage and use multiple credentials when navigating data he
 Black Pear offers an authn/authz service which will provide a user with a [JWT](https://tools.ietf.org/html/rfc7519) allowing access to Black Pear services via contextual launch or other mechanisms.
 
 # Black Pear Auth
-The Black Pear Auth service is an internet facing service available at https://auth.blackpear.com.  It offers a single request method & route:
+The Black Pear Auth service is an internet facing service available at https://auth.blackpear.com. 
 
-## `POST` `/authenticate`
-A request should be sent in `application/x-www-form-urlencoded` format containing the following key/value pairs:
+It offers the following route
+
+## `Authenticate`
+
+**URL** : `/authenticate`
+
+**Method** : `POST`
+
+**Content-Type** : `application/x-www-form-urlencoded`
+
+**Request body** : Url encoded containing the following key:value pairs
 
 ```
 email: <user>
@@ -20,8 +29,13 @@ scope: openid email user_metadata app_metadata warden
 
 The parameters `<user>` & `<user org>` along with an appropriate `<password>` will be provided by Black Pear.
 
-A successful response to the request will be in `application/json` form with status code `200`.  The response body will be of the form:
-```
+## Success Response
+
+**Code** : `200 OK`
+
+**Content example**
+
+```json
 {
     "success": true,
     "auth_token": "ey...==",
@@ -30,8 +44,10 @@ A successful response to the request will be in `application/json` form with sta
 }
 ```
 
-The string contained within `auth_token` is a JWT that may be used for access to Black Pear services.
+The string contained within `auth_token` is the access token that may be used for access to Black Pear services.  It will typically have a TTL of 60 minutes.
 
-If the request to the server is rejected, the response will have status code `401`.
+## Unauthorized Response
+
+**Code** : `401 Unauthorized`
 
 
