@@ -29,7 +29,7 @@ This refers to the Black Pear web application launched in context.
 | practitioner | [token](https://www.hl7.org/fhir/search.html#token)    | [identifier](https://www.hl7.org/fhir/datatypes.html#Identifier) of the practitioner launching the app  |
 | exp          | [date](https://www.hl7.org/fhir/search.html#date)         | identifies the expiration time on or after which the url MUST NOT be launched. Comparator prefixes (eq, ne, etc) must not be used. Must be a dateTime. |
 | nbf          | [date](https://www.hl7.org/fhir/search.html#date)         | identifies the time before which the url MUST NOT be launched. Comparator prefixes (eq, ne, etc) must not be used. Must be a dateTime |
-| access_token | [string](https://www.hl7.org/fhir/search.html#string)     | [JWT](https://tools.ietf.org/html/rfc7519) corresponding to an access_token from a supported identity provider  |
+| access_token | [string](https://www.hl7.org/fhir/search.html#string)     | [JWT](http://jwt.io/) corresponding to an access_token from a supported identity provider  |
 
 Implementations will:
 
