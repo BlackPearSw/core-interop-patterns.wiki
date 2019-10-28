@@ -15,8 +15,8 @@ would open on a screen displaying information for the patient with NHS number 41
 
 Prior to this call, the user would obtain an appropriate open id access token to use in the above request.  The <user> & <user org> parameter values would be known and constant for a user.  They could also be extracted from the open id token.
 
-# App
-App is the web application launched in context.
+# Black Pear Application
+This refers to the Black Pear web application launched in context.
 
 ## Supported search parameters
 
