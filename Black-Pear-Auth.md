@@ -1,7 +1,7 @@
 # Overview
 Users do not wish to manage and use multiple credentials when navigating data held in disparate systems. At the same time, these systems must only provide access to authenticated and authorised users.
 
-Black Pear offers an authn/authz service which will provide a user with a [JWT](https://tools.ietf.org/html/rfc7519) allowing access to Black Pear services via contextual launch or other mechanisms.
+Black Pear offers an authN/authZ service which will provide a user with a [JWT](http://jwt.io/) allowing access to Black Pear services via contextual launch or other mechanisms.
 
 # Black Pear Auth
 The Black Pear Auth service is an internet facing service available at https://auth.blackpear.com. 
