@@ -11,14 +11,36 @@ On rare occasion there may be a need for a patient and their Core care Plans to 
 There are 3 FHIR resources that need to be removed from pyrusCloud: 
 
 - Patient 
-
 - Document 
-
 - Binary 
 
 These form the complete the components that make up the patients care plan. 
 
- **Step 1 - Identify the Patient**
+### Pre-requisites
+
+- Warden Service Account
+- Superuser role
+- Postman or similar
+
+#### Warden Service Account
+
+A warden service account is required to access pyrusCloud via the REST API and must be added to the service that the patient is assigned to, which will provide access to the resources that contain the care plan and the patient demographics. A new superuser role 
+will need to be added to the service account to authorize delete permissions.
+
+The superuser role must include the following FHIRClaims for each resource:
+
+- read:Patient
+- read:Document
+- read:Binary
+- search:Patient
+- search:Document
+- delete:Patient
+- delete:Document
+- delete:Binary
+ 
+ These permissions will provide the ability to carry out the procedures details within this SOP.
+
+#### Step 1 - Identify the Patient**
 
 The patient record can be identified using a FHIR search interaction using the patients NHS number. Although this is a unique identifier, it is recommended that the patients date of birth also be included to add an additional parameter to validate the NHS number does belong to the target patient. 
 
@@ -147,7 +169,7 @@ This will return a FHIR Bundle that should contain a single patient entry inside
 
 The value that we need to find is the `id` that will identify the `Patient` record that holds demographic information. This will be used to access the `Patient` record as an instance and not as a `searchset` result from a `Bundle`.
 
-In out example the value is show in the example below:
+In our example the value is show in the example below:
 
 ```xml
 "entry": [
@@ -165,7 +187,7 @@ This interaction will be used to confirm we have the correct `Patient` record **
 
 Confirm the patient record matches the intended patient to be deleted and make a note of the `id` for future use.
 
-### Step 2 - Identify the Document
+#### Step 2 - Identify the Document
 
 The next step requires being able to identify any `Documents` that the patient may have, which will need to be deleted as part of the process. There may be more than one care plan that exists for a patient. If the task is to delete the patient and all care plans, each `Document` will need to be identiifed.
 
@@ -200,7 +222,7 @@ fhirpath --expression 'entry.content.Bundle.entry.id' --resourceFile careplan.js
 ```
 
 
-### Step 3 - Identify Binaries
+#### Step 3 - Identify Binaries
 
 A care plan will contain at least one `Binary` that of the care plan itself. There may be additional attachments to the care plan, e.g a DNACPR document, which will need to be delete along with the care plan.
 
@@ -232,7 +254,7 @@ The entry taken for `location` will be used to read the `Binary` record using th
 
 This interaction will be used to confirm we have the correct `Binary` record **before** the delete interaction is performed. This must be done with each `Binary`
 
-### Step 4 - Delete Records
+#### Step 4 - Delete Records
 
 At this stage, all the necessary steps have been taken to safely delete the `Patient`, `Document` and `Binary` records for the patient identified.
 
