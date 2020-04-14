@@ -1,12 +1,12 @@
-#SOP – Deletion of patient and care plan from pyrusCloud 
+# SOP – Deletion of patient and care plan from pyrusCloud 
 
-##Introduction
+## Introduction
 
 On rare occasion there may be a need for a patient and their Core care Plans to be deleted from pyrusCloud, for example when a test patient was added to a live GP practice and a care plan created from this record. At present there is no user option within Core Care Pans to delete a care plan, only to close the care plan which does not remove this from prusCloud. 
 
 **THIS SOP MUST ONLY BE USED WHERE PATIENT AND ASSOCIATED RECORDS ARE TO BE DELETED.**
 
-###Resources 
+### Resources 
 
 There are 3 FHIR resources that need to be removed from pyrusCloud: 
 
@@ -165,7 +165,7 @@ This interaction will be used to confirm we have the correct `Patient` record **
 
 Confirm the patient record matches the intended patient to be deleted and make a note of the `id` for future use.
 
-###Step 2 - Identify the Document
+### Step 2 - Identify the Document
 
 The next step requires being able to identify any `Documents` that the patient may have, which will need to be deleted as part of the process. There may be more than one care plan that exists for a patient. If the task is to delete the patient and all care plans, each `Document` will need to be identiifed.
 
@@ -200,7 +200,7 @@ fhirpath --expression 'entry.content.Bundle.entry.id' --resourceFile careplan.js
 ```
 
 
-###Step 3 - Identify Binaries
+### Step 3 - Identify Binaries
 
 A care plan will contain at least one `Binary` that of the care plan itself. There may be additional attachments to the care plan, e.g a DNACPR document, which will need to be delete along with the care plan.
 
@@ -232,7 +232,7 @@ The entry taken for `location` will be used to read the `Binary` record using th
 
 This interaction will be used to confirm we have the correct `Binary` record **before** the delete interaction is performed. This must be done with each `Binary`
 
-###Step 4 - Delete Records
+### Step 4 - Delete Records
 
 At this stage, all the necessary steps have been taken to safely delete the `Patient`, `Document` and `Binary` records for the patient identified.
 
