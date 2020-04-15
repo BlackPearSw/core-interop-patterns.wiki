@@ -4,7 +4,7 @@
 
 On rare occasion there may be a need for a patient and their Core care Plans to be deleted from pyrusCloud, for example when a test patient was added to a live GP practice and a care plan created from this record. At present there is no user option within Core Care Pans to delete a care plan, only to close the care plan which does not remove this from prusCloud. 
 
-**THIS SOP MUST ONLY BE USED WHERE PATIENT AND ASSOCIATED RECORDS ARE TO BE DELETED.**
+**THIS SOP MUST ONLY BE USED WHERE PATIENT AND ASSOCIATED RECORDS ARE TO BE DELETED AND A DATA CONTROLLER FOR THE RESPONSIBLE ORGANISATION HAS PROVIDED WRITTEN INSTRUCTIONS AGREEING THE PERMANENT DELETION OF THE RECORDS.**
 
 ### Resources 
 
@@ -24,8 +24,8 @@ These form the complete the components that make up the patients care plan.
 
 #### Warden Service Account
 
-A warden service account is required to access pyrusCloud via the REST API and must be added to the service that the patient is assigned to, which will provide access to the resources that contain the care plan and the patient demographics. A new superuser role 
-will need to be added to the service account to authorize delete permissions.
+A warden service account is required to access pyrusCloud via the REST API and must be added to the service that the patient is assigned to. This will provide API access to the resources that contain the care plan and the patient demographics. A new superuser role 
+will need to be added to the service account to authorize read and delete permissions.
 
 The superuser role must include the following FHIRClaims for each resource:
 
@@ -38,7 +38,7 @@ The superuser role must include the following FHIRClaims for each resource:
 - delete:Document
 - delete:Binary
  
- These permissions will provide the ability to carry out the procedures details within this SOP.
+ These permissions will provide the ability to carry out the steps in this SOP.
 
 #### Step 1 - Identify the Patient**
 
@@ -180,7 +180,7 @@ In our example the value is show in the example below:
 The `id` value is used to access the `Patient` record the following interaction:
 
 ```xml
-https://endor.blackpear.com/pyruscloud/v1/esp/fhir/Patient/5e8c7c722b730d07e5bd90c7
+GET https://endor.blackpear.com/pyruscloud/v1/esp/fhir/Patient/5e8c7c722b730d07e5bd90c7
 ```
 
 This interaction will be used to confirm we have the correct `Patient` record **before** the delete interaction is performed.
@@ -194,7 +194,7 @@ The next step requires being able to identify any `Documents` that the patient m
 Using the `id` from the `Patient` record we can identify any `Document` that exists for this patient using the following interaction:
 
 ```xml
-https://endor.blackpear.com/pyruscloud/v1/esp/fhir/Document?subject:Patient=5e8c7c722b730d07e5bd90c7
+GET https://endor.blackpear.com/pyruscloud/v1/esp/fhir/Document?subject:Patient=5e8c7c722b730d07e5bd90c7
 ```
 
 This will return a `Bundle` that contains all `Document` entries this patient. There may be one or multiple entries. 
@@ -211,7 +211,7 @@ The `id` we need is stored in `Bundle.entry.id` An example is displayed below:
 The `id` value is used to access the `Document` record using the following interaction:
 
 ```xml
-https://endor.blackpear.com/pyruscloud/v1/esp/fhir/Document/5e8c7d14776a3307b2939163
+GET https://endor.blackpear.com/pyruscloud/v1/esp/fhir/Document/5e8c7d14776a3307b2939163
 ```
 
 This interaction will be used to confirm we have the correct `Document` record **before** the delete interaction is performed. Where there are multiple `Document` records to delete, eachj `id` will be needed. Where the `Bundle` contains multiple `Document` entries using `fhirpath` utility would be
@@ -246,7 +246,7 @@ The use of `fhirpath` can be used to identify all `Binary` locations within the 
 ]
 ```
 
-This list of all `Binary` references that will be used to delete these. 
+This list of all `Binary` references that are contained within the `Document`
 
 The entry taken for `location` will be used to read the `Binary` record using the following interaction:
 
@@ -267,6 +267,10 @@ DELETE https://endor.blackpear.com/pyruscloud/v1/esp/fhir/Document/5e8c7d14776a3
 DELETE https://endor.blackpear.com/pyruscloud/v1/esp/fhir/Binary/5d764b1e1d950e07f4d45603
 ```
 
-A `HTTP 200` will be returned when the record has been successfully deleted. If this is not returned, review the steps above.
+A `HTTP 204 No Content` will be returned when the record has been successfully deleted. If this is not returned, review the steps above.
+
+Another read can be done against the deleted resource record to confirm it's been deleted. This will return a `HTTP 404 Not Found` confirming it no longer exists. 
+
+
 
 
