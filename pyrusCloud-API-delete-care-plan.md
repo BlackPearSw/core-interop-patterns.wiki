@@ -1,3 +1,5 @@
+Migrated to https://wiki.blackpear.com/engineers_procedures/core_care_plans/SOP_delete_patient
+
 # SOP – Deletion of patient and care plan from pyrusCloud 
 
 ## Introduction
