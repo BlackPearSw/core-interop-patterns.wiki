@@ -29,6 +29,7 @@ This refers to the Black Pear web application launched in context.
 | exp          | [date](https://www.hl7.org/fhir/search.html#date)         | identifies the expiration time on or after which the url MUST NOT be launched. Comparator prefixes (eq, ne, etc) must not be used. Must be a dateTime. |
 | nbf          | [date](https://www.hl7.org/fhir/search.html#date)         | identifies the time before which the url MUST NOT be launched. Comparator prefixes (eq, ne, etc) must not be used. Must be a dateTime |
 | access_token | [string](https://www.hl7.org/fhir/search.html#string)     | [JWT](http://jwt.io/) corresponding to an access_token from a supported identity provider  |
+serviceId | GUID | No | Identifies the warden serviceId to launch to. This avoids presenting the user with a service picker if they have multiple services assigned to them.
 
 Implementations will:
 
