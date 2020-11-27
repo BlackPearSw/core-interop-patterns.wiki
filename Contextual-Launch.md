@@ -31,8 +31,6 @@ This refers to the Black Pear web application launched in context.
 | access_token | [string](https://www.hl7.org/fhir/search.html#string)     | [JWT](http://jwt.io/) corresponding to an access_token from a supported identity provider  |
 serviceId | GUID | Identifies the warden serviceId to launch to. This avoids presenting the user with a service picker if they have multiple services assigned to them.|
 
-Implementations will:
-
 Implementations must:
 - reject requests where `patient` and `birthdate` parameters are missing or unrecognised
 - reject requests where the `location` parameter is missing or unrecognised
